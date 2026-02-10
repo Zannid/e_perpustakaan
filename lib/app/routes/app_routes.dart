@@ -3,12 +3,20 @@ part of 'app_pages.dart';
 
 abstract class Routes {
   Routes._();
-  static const AUTH = _Paths.AUTH;
   static const HOME = _Paths.HOME;
+  static const AUTH = _Paths.AUTH;
+  static const SPLASH_SCREEN = _Paths.SPLASH_SCREEN;
+  static const PROFILE = _Paths.PROFILE;
+  static const DASHBOARD = _Paths.DASHBOARD;
+  static const LOGIN = _Paths.LOGIN;
 }
 
 abstract class _Paths {
   _Paths._();
-  static const AUTH = '/auth';
   static const HOME = '/home';
+  static const AUTH = '/auth';
+  static const SPLASH_SCREEN = '/splash-screen';
+  static const PROFILE = '/profile';
+  static const DASHBOARD = '/dashboard';
+  static const LOGIN = '/login';
 }

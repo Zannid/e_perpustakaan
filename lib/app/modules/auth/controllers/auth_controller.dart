@@ -3,87 +3,101 @@ import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:e_perpustakaan/app/routes/app_pages.dart';
 import 'package:e_perpustakaan/app/services/auth_service.dart';
+import 'package:e_perpustakaan/app/utils/api_helper.dart';
 
 class AuthController extends GetxController {
-  final AuthService api = AuthService();
   final box = GetStorage();
 
-  RxBool isLoading = false.obs;
   RxBool isPasswordHidden = true.obs;
+  RxBool isLoading = false.obs;
+  RxString errorMessage = ''.obs;
 
   void togglePasswordVisibility() {
-    isPasswordHidden.value = !isPasswordHidden.value;
+    isPasswordHidden.toggle();
   }
 
   Future<void> login(String email, String password) async {
     try {
       isLoading(true);
-      final response = await api.login(email, password);
+      errorMessage('');
+      final service = AuthService();
+      dynamic res;
+      try {
+        res = await service
+            .login(email, password)
+            .timeout(const Duration(seconds: 10), onTimeout: () {
+          throw Exception('Request timed out');
+        });
+      } catch (e) {
+        debugPrint('Login request failed: ${e.toString()}');
+        rethrow;
+      }
 
-      if (response.statusCode == 200) {
-        final token = response.body['token'];
-        box.write('token', token);
+      debugPrint('Login response: status=${res.statusCode} body=${res.body}');
 
-        // Fix navigation - pake offAllNamed dengan proper route
-        Get.offAllNamed(Routes.HOME);
+      if (ApiHelper.isSuccessResponse(res.statusCode)) {
+        final body = res.body;
+
+        String token = '';
+        if (body is Map) {
+          token = (body['token'] ??
+              body['access_token'] ??
+              (body['data'] is Map ? body['data']['token'] : null) ??
+              '') as String;
+        }
+
+        if (token.isNotEmpty) {
+          box.write('token', token);
+        }
+        box.write('email', email);
+
+        Get.offAllNamed(Routes.DASHBOARD);
 
         Get.snackbar(
-          'Berhasil',
-          'Login berhasil! Selamat datang di perpustakaan digital',
+          'Sukses',
+          'Login berhasil',
           backgroundColor: const Color(0xFF10B981),
           colorText: Colors.white,
-          snackPosition: SnackPosition.TOP,
         );
       } else {
+        String message;
+        if (res.statusCode == 422 || res.statusCode == 400) {
+          if (res.body is Map && res.body['errors'] != null) {
+            final errors = res.body['errors'] as Map;
+            message = errors.values
+                .map((v) => v is List ? v.join(' ') : v.toString())
+                .join(' ');
+          } else if (res.body is Map && res.body['message'] != null) {
+            message = res.body['message'].toString();
+          } else {
+            message = ApiHelper.getErrorMessage(res.statusCode);
+          }
+        } else if (res.statusCode == 401) {
+          message = (res.body is Map && res.body['message'] != null)
+              ? res.body['message'].toString()
+              : 'Unauthorized';
+        } else if (res.statusCode == null) {
+          message = 'No response from server (network error)';
+        } else {
+          message = 'Server responded ${res.statusCode}: ${res.body}';
+        }
+
+        errorMessage(message);
         Get.snackbar(
-          'Gagal Login',
-          response.body['message'] ?? 'Email atau password salah',
+          'Error',
+          message,
           backgroundColor: Colors.red,
           colorText: Colors.white,
-          snackPosition: SnackPosition.TOP,
         );
       }
     } catch (e) {
+      errorMessage('Login gagal: ${e.toString()}');
       Get.snackbar(
         'Error',
-        'Terjadi kesalahan: ${e.toString()}',
+        'Login gagal',
         backgroundColor: Colors.red,
         colorText: Colors.white,
-        snackPosition: SnackPosition.TOP,
       );
-    } finally {
-      isLoading(false);
-    }
-  }
-
-  Future<void> logout() async {
-    try {
-      isLoading(true);
-      final token = box.read('token');
-
-      if (token != null) {
-        await api.logout(token);
-        box.remove('token');
-      }
-
-      // Clear semua controller yang mungkin cached
-      Get.reset();
-
-      // Navigate ke login
-      Get.offAllNamed(Routes.LOGIN);
-
-      Get.snackbar(
-        'Logout',
-        'Anda telah keluar dari sistem',
-        backgroundColor: const Color(0xFF6B7280),
-        colorText: Colors.white,
-        snackPosition: SnackPosition.TOP,
-      );
-    } catch (e) {
-      // Tetap logout meski API gagal
-      box.remove('token');
-      Get.reset();
-      Get.offAllNamed(Routes.LOGIN);
     } finally {
       isLoading(false);
     }

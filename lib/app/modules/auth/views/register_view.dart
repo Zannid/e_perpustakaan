@@ -1,6 +1,6 @@
 // import 'package:flutter/material.dart';
 // import 'package:get/get.dart';
-// import 'package:e_perpustakaan/app/modules/auth/controllers/auth_controller.dart';
+// import 'package:rpl1getx/app/modules/auth/controllers/auth_controller.dart';
 
 // class RegisterView extends GetView {
 //   RegisterView({super.key});
