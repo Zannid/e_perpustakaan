@@ -19,4 +19,5 @@ abstract class _Paths {
   static const PROFILE = '/profile';
   static const DASHBOARD = '/dashboard';
   static const LOGIN = '/login';
+  static const REGISTER = '/register';
 }

@@ -25,6 +25,17 @@ class AuthService extends GetConnect {
   //   });
   // }
 
+  Future<Response> register(String name, String email, String password,
+      String noTelpon, String alamat) {
+    return post(BaseUrl.register, {
+      'name': name,
+      'email': email,
+      'password': password,
+      'no_telpon': noTelpon,
+      'alamat': alamat,
+    });
+  }
+
   Future<Response> logout(String token) {
     return post(BaseUrl.logout, {}, headers: ApiHelper.getAuthHeaders());
   }

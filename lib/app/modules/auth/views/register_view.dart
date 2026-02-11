@@ -1,6 +1,6 @@
 // import 'package:flutter/material.dart';
 // import 'package:get/get.dart';
-// import 'package:rpl1getx/app/modules/auth/controllers/auth_controller.dart';
+// import 'package:e_perpustakaan/app/modules/auth/controllers/auth_controller.dart';
 
 // class RegisterView extends GetView {
 //   RegisterView({super.key});
@@ -9,18 +9,24 @@
 //   final nameC = TextEditingController();
 //   final emailC = TextEditingController();
 //   final passwordC = TextEditingController();
+//   final noTelponC = TextEditingController();
+//   final alamatC = TextEditingController();
 //   final _formKey = GlobalKey<FormState>();
 
 //   @override
 //   Widget build(BuildContext context) {
 //     return Scaffold(
-//       backgroundColor: const Color(0xFFF8F9FA),
+//       backgroundColor: const Color(0xFFF5F7FA),
 //       body: Container(
 //         decoration: const BoxDecoration(
 //           gradient: LinearGradient(
 //             begin: Alignment.topLeft,
 //             end: Alignment.bottomRight,
-//             colors: [Color(0xFF6C5CE7), Color(0xFFA29BFE), Color(0xFF74B9FF)],
+//             colors: [
+//               Color(0xFF1E3A8A), // Navy Blue
+//               Color(0xFF3B82F6), // Blue
+//               Color(0xFF60A5FA), // Light Blue
+//             ],
 //           ),
 //         ),
 //         child: SafeArea(
@@ -70,7 +76,7 @@
 
 //                   // Title
 //                   const Text(
-//                     'Create Account',
+//                     'Daftar Akun',
 //                     style: TextStyle(
 //                       fontSize: 32,
 //                       fontWeight: FontWeight.bold,
@@ -81,7 +87,7 @@
 //                   const SizedBox(height: 8),
 
 //                   const Text(
-//                     'Join us and explore amazing features',
+//                     'Bergabung dan jelajahi fitur perpustakaan',
 //                     style: TextStyle(fontSize: 16, color: Colors.white70),
 //                   ),
 
@@ -108,27 +114,31 @@
 //                           // Name Field
 //                           Container(
 //                             decoration: BoxDecoration(
-//                               color: const Color(0xFFF8F9FA),
+//                               color: const Color(0xFFF8FAFC),
 //                               borderRadius: BorderRadius.circular(15),
 //                               border: Border.all(
-//                                 color: Colors.grey.withOpacity(0.2),
+//                                 color: const Color(0xFF1E3A8A).withOpacity(0.1),
+//                                 width: 1.5,
 //                               ),
 //                             ),
 //                             child: TextFormField(
 //                               controller: nameC,
 //                               decoration: const InputDecoration(
-//                                 labelText: 'Full Name',
+//                                 labelText: 'Nama Lengkap',
 //                                 prefixIcon: Icon(
 //                                   Icons.person_rounded,
-//                                   color: Color(0xFF6C5CE7),
+//                                   color: Color(0xFF1E3A8A),
 //                                 ),
 //                                 border: InputBorder.none,
 //                                 contentPadding: EdgeInsets.all(16),
-//                                 labelStyle: TextStyle(color: Colors.grey),
+//                                 labelStyle: TextStyle(
+//                                   color: Color(0xFF1E3A8A),
+//                                   fontWeight: FontWeight.w500,
+//                                 ),
 //                               ),
 //                               validator: (value) {
 //                                 if (value == null || value.isEmpty) {
-//                                   return 'Please enter your name';
+//                                   return 'Masukkan nama lengkap';
 //                                 }
 //                                 return null;
 //                               },
@@ -140,31 +150,109 @@
 //                           // Email Field
 //                           Container(
 //                             decoration: BoxDecoration(
-//                               color: const Color(0xFFF8F9FA),
+//                               color: const Color(0xFFF8FAFC),
 //                               borderRadius: BorderRadius.circular(15),
 //                               border: Border.all(
-//                                 color: Colors.grey.withOpacity(0.2),
+//                                 color: const Color(0xFF1E3A8A).withOpacity(0.1),
+//                                 width: 1.5,
 //                               ),
 //                             ),
 //                             child: TextFormField(
 //                               controller: emailC,
 //                               keyboardType: TextInputType.emailAddress,
 //                               decoration: const InputDecoration(
-//                                 labelText: 'Email Address',
+//                                 labelText: 'Email',
 //                                 prefixIcon: Icon(
 //                                   Icons.email_rounded,
-//                                   color: Color(0xFF6C5CE7),
+//                                   color: Color(0xFF1E3A8A),
 //                                 ),
 //                                 border: InputBorder.none,
 //                                 contentPadding: EdgeInsets.all(16),
-//                                 labelStyle: TextStyle(color: Colors.grey),
+//                                 labelStyle: TextStyle(
+//                                   color: Color(0xFF1E3A8A),
+//                                   fontWeight: FontWeight.w500,
+//                                 ),
 //                               ),
 //                               validator: (value) {
 //                                 if (value == null || value.isEmpty) {
-//                                   return 'Please enter your email';
+//                                   return 'Masukkan email';
 //                                 }
 //                                 if (!GetUtils.isEmail(value)) {
-//                                   return 'Please enter a valid email';
+//                                   return 'Masukkan email yang valid';
+//                                 }
+//                                 return null;
+//                               },
+//                             ),
+//                           ),
+
+//                           const SizedBox(height: 16),
+
+//                           // No Telpon Field
+//                           Container(
+//                             decoration: BoxDecoration(
+//                               color: const Color(0xFFF8FAFC),
+//                               borderRadius: BorderRadius.circular(15),
+//                               border: Border.all(
+//                                 color: const Color(0xFF1E3A8A).withOpacity(0.1),
+//                                 width: 1.5,
+//                               ),
+//                             ),
+//                             child: TextFormField(
+//                               controller: noTelponC,
+//                               keyboardType: TextInputType.phone,
+//                               decoration: const InputDecoration(
+//                                 labelText: 'No. Telepon',
+//                                 prefixIcon: Icon(
+//                                   Icons.phone_rounded,
+//                                   color: Color(0xFF1E3A8A),
+//                                 ),
+//                                 border: InputBorder.none,
+//                                 contentPadding: EdgeInsets.all(16),
+//                                 labelStyle: TextStyle(
+//                                   color: Color(0xFF1E3A8A),
+//                                   fontWeight: FontWeight.w500,
+//                                 ),
+//                               ),
+//                               validator: (value) {
+//                                 if (value == null || value.isEmpty) {
+//                                   return 'Masukkan nomor telepon';
+//                                 }
+//                                 return null;
+//                               },
+//                             ),
+//                           ),
+
+//                           const SizedBox(height: 16),
+
+//                           // Alamat Field
+//                           Container(
+//                             decoration: BoxDecoration(
+//                               color: const Color(0xFFF8FAFC),
+//                               borderRadius: BorderRadius.circular(15),
+//                               border: Border.all(
+//                                 color: const Color(0xFF1E3A8A).withOpacity(0.1),
+//                                 width: 1.5,
+//                               ),
+//                             ),
+//                             child: TextFormField(
+//                               controller: alamatC,
+//                               maxLines: 3,
+//                               decoration: const InputDecoration(
+//                                 labelText: 'Alamat',
+//                                 prefixIcon: Icon(
+//                                   Icons.location_on_rounded,
+//                                   color: Color(0xFF1E3A8A),
+//                                 ),
+//                                 border: InputBorder.none,
+//                                 contentPadding: EdgeInsets.all(16),
+//                                 labelStyle: TextStyle(
+//                                   color: Color(0xFF1E3A8A),
+//                                   fontWeight: FontWeight.w500,
+//                                 ),
+//                               ),
+//                               validator: (value) {
+//                                 if (value == null || value.isEmpty) {
+//                                   return 'Masukkan alamat';
 //                                 }
 //                                 return null;
 //                               },
@@ -177,10 +265,12 @@
 //                           Obx(
 //                             () => Container(
 //                               decoration: BoxDecoration(
-//                                 color: const Color(0xFFF8F9FA),
+//                                 color: const Color(0xFFF8FAFC),
 //                                 borderRadius: BorderRadius.circular(15),
 //                                 border: Border.all(
-//                                   color: Colors.grey.withOpacity(0.2),
+//                                   color:
+//                                       const Color(0xFF1E3A8A).withOpacity(0.1),
+//                                   width: 1.5,
 //                                 ),
 //                               ),
 //                               child: TextFormField(
@@ -190,29 +280,30 @@
 //                                   labelText: 'Password',
 //                                   prefixIcon: const Icon(
 //                                     Icons.lock_rounded,
-//                                     color: Color(0xFF6C5CE7),
+//                                     color: Color(0xFF1E3A8A),
 //                                   ),
 //                                   suffixIcon: IconButton(
 //                                     icon: Icon(
 //                                       c.isPasswordHidden.value
 //                                           ? Icons.visibility_rounded
 //                                           : Icons.visibility_off_rounded,
-//                                       color: Colors.grey,
+//                                       color: const Color(0xFF1E3A8A),
 //                                     ),
 //                                     onPressed: c.togglePasswordVisibility,
 //                                   ),
 //                                   border: InputBorder.none,
 //                                   contentPadding: const EdgeInsets.all(16),
 //                                   labelStyle: const TextStyle(
-//                                     color: Colors.grey,
+//                                     color: Color(0xFF1E3A8A),
+//                                     fontWeight: FontWeight.w500,
 //                                   ),
 //                                 ),
 //                                 validator: (value) {
 //                                   if (value == null || value.isEmpty) {
-//                                     return 'Please enter your password';
+//                                     return 'Masukkan password';
 //                                   }
 //                                   if (value.length < 6) {
-//                                     return 'Password must be at least 6 characters';
+//                                     return 'Password minimal 6 karakter';
 //                                   }
 //                                   return null;
 //                                 },
@@ -230,15 +321,15 @@
 //                               decoration: BoxDecoration(
 //                                 gradient: const LinearGradient(
 //                                   colors: [
-//                                     Color(0xFF6C5CE7),
-//                                     Color(0xFFA29BFE),
+//                                     Color(0xFF1E3A8A), // Navy Blue
+//                                     Color(0xFF3B82F6), // Blue
 //                                   ],
 //                                 ),
 //                                 borderRadius: BorderRadius.circular(28),
 //                                 boxShadow: [
 //                                   BoxShadow(
 //                                     color: const Color(
-//                                       0xFF6C5CE7,
+//                                       0xFF1E3A8A,
 //                                     ).withOpacity(0.3),
 //                                     blurRadius: 15,
 //                                     offset: const Offset(0, 8),
@@ -258,6 +349,8 @@
 //                                               nameC.text,
 //                                               emailC.text,
 //                                               passwordC.text,
+//                                               noTelponC.text,
+//                                               alamatC.text,
 //                                             );
 //                                           }
 //                                         },
@@ -269,8 +362,8 @@
 //                                             child: CircularProgressIndicator(
 //                                               valueColor:
 //                                                   AlwaysStoppedAnimation<Color>(
-//                                                     Colors.white,
-//                                                   ),
+//                                                 Colors.white,
+//                                               ),
 //                                               strokeWidth: 2,
 //                                             ),
 //                                           )
@@ -284,7 +377,7 @@
 //                                               ),
 //                                               SizedBox(width: 12),
 //                                               Text(
-//                                                 'Create Account',
+//                                                 'Daftar Akun',
 //                                                 style: TextStyle(
 //                                                   color: Colors.white,
 //                                                   fontSize: 16,
@@ -306,15 +399,15 @@
 //                             mainAxisAlignment: MainAxisAlignment.center,
 //                             children: [
 //                               const Text(
-//                                 'Already have an account? ',
+//                                 'Sudah punya akun? ',
 //                                 style: TextStyle(color: Colors.grey),
 //                               ),
 //                               TextButton(
 //                                 onPressed: () => Get.back(),
 //                                 child: const Text(
-//                                   'Sign In',
+//                                   'Masuk',
 //                                   style: TextStyle(
-//                                     color: Color(0xFF6C5CE7),
+//                                     color: Color(0xFF1E3A8A),
 //                                     fontWeight: FontWeight.bold,
 //                                   ),
 //                                 ),

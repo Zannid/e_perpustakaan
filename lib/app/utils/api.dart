@@ -1,23 +1,22 @@
 class BaseUrl {
   // Auth endpoints
-  static String login = 'http://10.0.2.2:8000/api/login';
+  static String login = 'http://localhost:8000/api/login';
 
-  // static String register =
-  // 'http://192.168.6.22:8000/api/register';
+  static String register = 'http://10.0.2.2:8000/api/register';
   static String logout = 'http://10.0.2.2:8000/api/logout';
 
   // User profile
   static String profile = 'http://10.0.2.2:8000/api/profile';
 
   // Dashboard endpoints
-  static String latestBooks = 'http://10.0.2.2:8000/api/books/latest';
-  static String latestEbooks = 'http://10.0.2.2:8000/api/ebooks/latest';
-  static String latestVideos = 'http://10.0.2.2:8000/api/videos/latest';
-  static String allBooks = 'http://10.0.2.2:8000/api/books';
-  static String bookDetail = 'http://10.0.2.2:8000/api/books/detail';
-  static String searchBooks = 'http://10.0.2.2:8000/api/books/search';
-  static String categories = 'http://10.0.2.2:8000/api/books/categories';
-  static String bookshelves = 'http://10.0.2.2:8000/api/books/bookshelves';
+  // static String latestBooks = 'http://10.0.2.2:8000/api/books/latest';
+  // static String latestEbooks = 'http://10.0.2.2:8000/api/ebooks/latest';
+  // static String latestVideos = 'http://10.0.2.2:8000/api/videos/latest';
+  // static String allBooks = 'http://10.0.2.2:8000/api/books';
+  // static String bookDetail = 'http://10.0.2.2:8000/api/books/detail';
+  // static String searchBooks = 'http://10.0.2.2:8000/api/books/search';
+  // static String categories = 'http://10.0.2.2:8000/api/books/categories';
+  // static String bookshelves = 'http://10.0.2.2:8000/api/books/bookshelves';
 
 //   // Posts endpoints (sesuai dengan yang lu punya)
 //   static String posts = 'http://192.168.6.22:8000/api/lates';

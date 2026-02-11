@@ -1,3 +1,4 @@
+import 'package:e_perpustakaan/app/modules/auth/views/login_view.dart';
 import 'package:get/get.dart';
 
 import '../modules/auth/bindings/auth_binding.dart';
@@ -40,9 +41,14 @@ class AppPages {
       binding: ProfileBinding(),
     ),
     GetPage(
-      name: _Paths.DASHBOARD,
-      page: () => const DashboardView(),
-      binding: DashboardBinding(),
-    ),
+      name: _Paths.LOGIN,
+      page: () => LoginView(),
+      binding: AuthBinding(),
+    )
+    // GetPage(
+    //   name: _Paths.DASHBOARD,
+    //   page: () => const DashboardView(),
+    //   binding: DashboardBinding(),
+    // ),
   ];
 }
