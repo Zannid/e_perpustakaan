@@ -1,31 +1,27 @@
 class BaseUrl {
-  // Auth endpoints
-  static String login = 'http://localhost:8000/api/login';
+  static const String _base = 'http://10.0.2.2:8000/api';
 
-  static String register = 'http://10.0.2.2:8000/api/register';
-  static String logout = 'http://10.0.2.2:8000/api/logout';
+  // Auth endpoints
+  static String login = '$_base/login';
+  static String register = '$_base/register';
+  static String logout = '$_base/logout';
 
   // User profile
-  static String profile = 'http://10.0.2.2:8000/api/profile';
+  static String profile = '$_base/profile';
 
-  // Dashboard endpoints
-  // static String latestBooks = 'http://10.0.2.2:8000/api/books/latest';
-  // static String latestEbooks = 'http://10.0.2.2:8000/api/ebooks/latest';
-  // static String latestVideos = 'http://10.0.2.2:8000/api/videos/latest';
-  // static String allBooks = 'http://10.0.2.2:8000/api/books';
-  // static String bookDetail = 'http://10.0.2.2:8000/api/books/detail';
-  // static String searchBooks = 'http://10.0.2.2:8000/api/books/search';
-  // static String categories = 'http://10.0.2.2:8000/api/books/categories';
-  // static String bookshelves = 'http://10.0.2.2:8000/api/books/bookshelves';
+  // Book endpoints
+  static String allBooks = '$_base/books';
+  static String latestBooks = '$_base/books/latest';
+  static String popularBooks = '$_base/books/popular';
+  static String searchBooks = '$_base/books/search';
+  static String bookDetail(int id) => '$_base/books/$id';
 
-//   // Posts endpoints (sesuai dengan yang lu punya)
-//   static String posts = 'http://192.168.6.22:8000/api/lates';
-//   static String createPost = 'http://192.168.6.22:8000/api/posts';
-//   static String updatePost = 'http://192.168.6.22:8000/api/posts';
-//   static String deletePost = 'http://192.168.6.22:8000/api/posts';
+  // Category endpoints
+  static String categories = '$_base/books/categories';
 
   // Storage URL untuk gambar
   static String storageUrl = 'http://10.0.2.2:8000/storage';
+  static String imageUrl(String path) => '$storageUrl/$path';
 
   // Headers
   static Map<String, String> defaultHeaders = {
@@ -33,7 +29,6 @@ class BaseUrl {
     'Content-Type': 'application/json',
   };
 
-  // Headers with auth token
   static Map<String, String> authHeaders(String token) => {
         'Accept': 'application/json',
         'Content-Type': 'application/json',

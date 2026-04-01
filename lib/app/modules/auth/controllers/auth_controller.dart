@@ -10,12 +10,13 @@ class AuthController extends GetxController {
 
   RxBool isLoading = false.obs;
   RxBool isPasswordHidden = true.obs;
+  RxBool rememberMe = false.obs; // tambahan untuk Remember Me
 
   void togglePasswordVisibility() {
     isPasswordHidden.value = !isPasswordHidden.value;
   }
 
- Future<void> login(String email, String password) async {
+  Future<void> login(String email, String password) async {
     try {
       isLoading(true);
 
@@ -29,6 +30,15 @@ class AuthController extends GetxController {
 
         if (token != null) {
           box.write('token', token);
+
+          // Simpan email jika Remember Me aktif
+          if (rememberMe.value) {
+            box.write('remembered_email', email);
+            box.write('remember_me', true);
+          } else {
+            box.remove('remembered_email');
+            box.write('remember_me', false);
+          }
 
           Get.offAllNamed(Routes.HOME);
 
@@ -58,6 +68,7 @@ class AuthController extends GetxController {
       isLoading(false);
     }
   }
+
   Future<void> logout() async {
     final token = box.read('token');
 
@@ -75,5 +86,13 @@ class AuthController extends GetxController {
       backgroundColor: Colors.grey,
       colorText: Colors.white,
     );
+  }
+
+  @override
+  void onInit() {
+    super.onInit();
+    // Load status remember me dari storage saat controller diinisialisasi
+    final savedRememberMe = box.read('remember_me') ?? false;
+    rememberMe.value = savedRememberMe;
   }
 }
