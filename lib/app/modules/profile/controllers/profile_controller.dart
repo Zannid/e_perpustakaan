@@ -1,9 +1,8 @@
-import 'dart:ui';
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:e_perpustakaan/app/services/auth_service.dart';
+import 'package:e_perpustakaan/app/modules/home/controllers/home_controller.dart';
 import 'package:e_perpustakaan/app/utils/api.dart';
 
 class ProfileController extends GetxController {
@@ -37,6 +36,18 @@ class ProfileController extends GetxController {
         // Handle new API response structure
         if (response.body != null && response.body['status'] == true) {
           userProfile.value = response.body['data'] ?? {};
+          if (userProfile.isNotEmpty && Get.isRegistered<HomeController>()) {
+            final homeC = Get.find<HomeController>();
+            homeC.setLoginData(
+              name: userProfile['name']?.toString() ?? '',
+              email: userProfile['email']?.toString() ?? '',
+              photo: userProfile['foto']?.toString() ??
+                  userProfile['photo']?.toString() ??
+                  userProfile['avatar']?.toString() ??
+                  '',
+              role: userProfile['role']?.toString() ?? 'Anggota',
+            );
+          }
         } else {
           errorMessage(response.body['message'] ?? 'Failed to load profile');
         }

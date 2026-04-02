@@ -1,8 +1,8 @@
+import 'package:e_perpustakaan/app/modules/book/controller/book_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:e_perpustakaan/app/modules/auth/views/login_view.dart';
 import 'package:e_perpustakaan/app/modules/profile/views/profile_view.dart';
-// import 'package:e_perpustakaan/app/modules/buku/views/buku_view.dart';
 // import 'package:e_perpustakaan/app/modules/peminjaman/views/peminjaman_view.dart';
 import 'package:e_perpustakaan/app/modules/home/controllers/home_controller.dart';
 // import 'package:e_perpustakaan/app/modules/book/controllers/book_controller.dart';
